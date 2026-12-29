@@ -1,0 +1,105 @@
+{
+ "o": [
+  104,
+  80
+ ],
+ "cot": 19,
+ "hang": 22,
+ "huong": 9,
+ "diemAnhMoiMet": 42,
+ "gocNhinXuong": 40,
+ "thuTu": "o dau + (huong)*nhip + nhip; 9 huong tu -90 den 90 do, moi buoc 22.5 (0 = quay sang phai man hinh, 90 = quay ra xa); huong con lai lat ngang",
+ "kieu": [
+  {
+   "ma": "boi-sai-nam",
+   "ten": "Anh bơi sải",
+   "o": 0,
+   "nhip": 6,
+   "chan": 40
+  },
+  {
+   "ma": "boi-sai-nu",
+   "ten": "Chị bơi sải",
+   "o": 54,
+   "nhip": 6,
+   "chan": 40
+  },
+  {
+   "ma": "boi-ngua-nam",
+   "ten": "Anh bơi ngửa",
+   "o": 108,
+   "nhip": 6,
+   "chan": 40
+  },
+  {
+   "ma": "dung-nuoc-nu",
+   "ten": "Chị đứng dưới nước",
+   "o": 162,
+   "nhip": 4,
+   "chan": 20
+  },
+  {
+   "ma": "dung-nuoc-nam-don-be",
+   "ten": "Bố đưa tay đón bé",
+   "o": 198,
+   "nhip": 4,
+   "chan": 20
+  },
+  {
+   "ma": "be-trai-te-nuoc",
+   "ten": "Bé trai té nước",
+   "o": 234,
+   "nhip": 4,
+   "chan": 20
+  },
+  {
+   "ma": "be-gai-phao",
+   "ten": "Bé gái ngồi phao",
+   "o": 270,
+   "nhip": 4,
+   "chan": 20
+  },
+  {
+   "ma": "thanh-ho-nu",
+   "ten": "Chị ngồi thành hồ",
+   "o": 306,
+   "nhip": 4,
+   "chan": 30
+  },
+  {
+   "ma": "thanh-ho-be-trai",
+   "ten": "Bé trai ngồi thành hồ",
+   "o": 342,
+   "nhip": 4,
+   "chan": 30
+  },
+  {
+   "ma": "nam-ghe-nu",
+   "ten": "Chị nằm ghế",
+   "o": 378,
+   "nhip": 1,
+   "chan": 40
+  },
+  {
+   "ma": "nam-ghe-nam",
+   "ten": "Anh nằm ghế",
+   "o": 387,
+   "nhip": 1,
+   "chan": 40
+  },
+  {
+   "ma": "cap-uong-nuoc",
+   "ten": "Hai người ngồi uống nước",
+   "o": 396,
+   "nhip": 1,
+   "chan": 24
+  },
+  {
+   "ma": "cuu-ho",
+   "ten": "Nhân viên cứu hộ",
+   "o": 405,
+   "nhip": 1,
+   "chan": 12
+  }
+ ]
+}

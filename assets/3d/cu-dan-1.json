@@ -1,0 +1,121 @@
+{
+ "o": [
+  48,
+  96
+ ],
+ "cot": 48,
+ "hang": 15,
+ "huong": 8,
+ "nhip": 6,
+ "diemAnhMoiMet": 42,
+ "gocNhinXuong": 40,
+ "chanCachDay": 17,
+ "thuTuCot": "huong*6+nhip; huong 0 = di sang phai man hinh, tang 45 do nguoc chieu kim dong ho (90 do = di ra xa)",
+ "nguoi": [
+  {
+   "ma": "mai",
+   "ten": "Mai",
+   "hang": 0,
+   "cao": 1.66,
+   "buoc": 1.53
+  },
+  {
+   "ma": "khang",
+   "ten": "Khang",
+   "hang": 1,
+   "cao": 1.74,
+   "buoc": 1.4
+  },
+  {
+   "ma": "ong-tu",
+   "ten": "Ông Tư",
+   "hang": 2,
+   "cao": 1.67,
+   "buoc": 1.09
+  },
+  {
+   "ma": "co-vy",
+   "ten": "Cô Vy",
+   "hang": 3,
+   "cao": 1.67,
+   "buoc": 1.41
+  },
+  {
+   "ma": "cd01",
+   "ten": "Chị áo khoác hồng xách túi",
+   "hang": 4,
+   "cao": 1.6,
+   "buoc": 1.48
+  },
+  {
+   "ma": "cd02",
+   "ten": "Cô gái áo kem",
+   "hang": 5,
+   "cao": 1.62,
+   "buoc": 1.21
+  },
+  {
+   "ma": "cd03",
+   "ten": "Bạn nữ áo khoác thể thao, quần ngắn",
+   "hang": 6,
+   "cao": 1.58,
+   "buoc": 1.45
+  },
+  {
+   "ma": "cd04",
+   "ten": "Cô gái áo thun xám",
+   "hang": 7,
+   "cao": 1.63,
+   "buoc": 1.54
+  },
+  {
+   "ma": "cd05",
+   "ten": "Bà cụ đội nón lá",
+   "hang": 8,
+   "cao": 1.53,
+   "buoc": 1.17
+  },
+  {
+   "ma": "cd06",
+   "ten": "Anh áo khoác thể thao xanh",
+   "hang": 9,
+   "cao": 1.73,
+   "buoc": 1.38
+  },
+  {
+   "ma": "cd07",
+   "ten": "Anh áo thun đen",
+   "hang": 10,
+   "cao": 1.7,
+   "buoc": 1.1
+  },
+  {
+   "ma": "cd08",
+   "ten": "Anh áo sọc quần ngắn",
+   "hang": 11,
+   "cao": 1.72,
+   "buoc": 1.0
+  },
+  {
+   "ma": "cd09",
+   "ten": "Chú áo sơ mi xanh",
+   "hang": 12,
+   "cao": 1.71,
+   "buoc": 1.45
+  },
+  {
+   "ma": "cd10",
+   "ten": "Bé trai đeo ba lô",
+   "hang": 13,
+   "cao": 1.32,
+   "buoc": 1.02
+  },
+  {
+   "ma": "cd11",
+   "ten": "Bé gái áo vàng",
+   "hang": 14,
+   "cao": 1.22,
+   "buoc": 0.9
+  }
+ ]
+}

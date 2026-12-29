@@ -1,0 +1,357 @@
+{
+ "tep": "o-to-1.webp",
+ "coTam": [
+  2040,
+  2040
+ ],
+ "huong": 32,
+ "luu": 17,
+ "gocNhinXuong": 40,
+ "xe": [
+  {
+   "ma": "tai-nho",
+   "ten": "Xe tải nhỏ trắng",
+   "o": [
+    204,
+    186
+   ],
+   "y0": 0,
+   "cot": 10,
+   "dau": 0,
+   "diemAnhMoiMet": 30.5,
+   "tamCachDay": 67,
+   "tamCachTrai": 102.0,
+   "dai": 5.6,
+   "rong": 2.35,
+   "cao": 2.48,
+   "den": {
+    "truoc": [
+     [
+      2.68,
+      0.82,
+      0.68
+     ],
+     [
+      2.68,
+      -0.82,
+      0.68
+     ]
+    ],
+    "sau": [
+     [
+      -2.5,
+      0.72,
+      0.66
+     ],
+     [
+      -2.5,
+      -0.72,
+      0.66
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "buyt",
+   "ten": "Xe buýt xanh lá",
+   "o": [
+    204,
+    186
+   ],
+   "y0": 0,
+   "cot": 10,
+   "dau": 17,
+   "diemAnhMoiMet": 20.5,
+   "tamCachDay": 67,
+   "tamCachTrai": 102.0,
+   "dai": 9.0,
+   "rong": 2.84,
+   "cao": 2.73,
+   "den": {
+    "truoc": [
+     [
+      4.38,
+      1.02,
+      0.55
+     ],
+     [
+      4.38,
+      -1.02,
+      0.55
+     ]
+    ],
+    "sau": [
+     [
+      -4.42,
+      1.1,
+      0.62
+     ],
+     [
+      -4.42,
+      -1.1,
+      0.62
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "sedan-trang",
+   "ten": "Xe con trắng",
+   "o": [
+    168,
+    144
+   ],
+   "y0": 744,
+   "cot": 12,
+   "dau": 0,
+   "diemAnhMoiMet": 36,
+   "tamCachDay": 56,
+   "tamCachTrai": 84.0,
+   "dai": 4.5,
+   "rong": 1.76,
+   "cao": 1.49,
+   "den": {
+    "truoc": [
+     [
+      2.0,
+      0.6,
+      0.62
+     ],
+     [
+      2.0,
+      -0.6,
+      0.62
+     ]
+    ],
+    "sau": [
+     [
+      -2.05,
+      0.62,
+      0.82
+     ],
+     [
+      -2.05,
+      -0.62,
+      0.82
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "sedan-den",
+   "ten": "Xe con đen",
+   "o": [
+    168,
+    144
+   ],
+   "y0": 744,
+   "cot": 12,
+   "dau": 17,
+   "diemAnhMoiMet": 36,
+   "tamCachDay": 56,
+   "tamCachTrai": 84.0,
+   "dai": 4.5,
+   "rong": 1.76,
+   "cao": 1.49,
+   "den": {
+    "truoc": [
+     [
+      2.0,
+      0.6,
+      0.62
+     ],
+     [
+      2.0,
+      -0.6,
+      0.62
+     ]
+    ],
+    "sau": [
+     [
+      -2.05,
+      0.62,
+      0.82
+     ],
+     [
+      -2.05,
+      -0.62,
+      0.82
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "suv-xam",
+   "ten": "SUV xám",
+   "o": [
+    168,
+    144
+   ],
+   "y0": 744,
+   "cot": 12,
+   "dau": 34,
+   "diemAnhMoiMet": 36,
+   "tamCachDay": 56,
+   "tamCachTrai": 84.0,
+   "dai": 4.4,
+   "rong": 1.95,
+   "cao": 1.56,
+   "den": {
+    "truoc": [
+     [
+      2.0,
+      0.66,
+      0.76
+     ],
+     [
+      2.0,
+      -0.66,
+      0.76
+     ]
+    ],
+    "sau": [
+     [
+      -2.12,
+      0.72,
+      0.85
+     ],
+     [
+      -2.12,
+      -0.72,
+      0.85
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "nho-do",
+   "ten": "Xe nhỏ đỏ",
+   "o": [
+    168,
+    144
+   ],
+   "y0": 744,
+   "cot": 12,
+   "dau": 51,
+   "diemAnhMoiMet": 36,
+   "tamCachDay": 56,
+   "tamCachTrai": 84.0,
+   "dai": 4.0,
+   "rong": 1.79,
+   "cao": 1.5,
+   "den": {
+    "truoc": [
+     [
+      1.75,
+      0.62,
+      0.7
+     ],
+     [
+      1.75,
+      -0.62,
+      0.7
+     ]
+    ],
+    "sau": [
+     [
+      -1.85,
+      0.66,
+      0.85
+     ],
+     [
+      -1.85,
+      -0.66,
+      0.85
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "nho-trang",
+   "ten": "Xe nhỏ trắng",
+   "o": [
+    168,
+    144
+   ],
+   "y0": 744,
+   "cot": 12,
+   "dau": 68,
+   "diemAnhMoiMet": 36,
+   "tamCachDay": 56,
+   "tamCachTrai": 84.0,
+   "dai": 4.0,
+   "rong": 1.79,
+   "cao": 1.5,
+   "den": {
+    "truoc": [
+     [
+      1.75,
+      0.62,
+      0.7
+     ],
+     [
+      1.75,
+      -0.62,
+      0.7
+     ]
+    ],
+    "sau": [
+     [
+      -1.85,
+      0.66,
+      0.85
+     ],
+     [
+      -1.85,
+      -0.66,
+      0.85
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "ban-tai",
+   "ten": "Bán tải xanh",
+   "o": [
+    168,
+    144
+   ],
+   "y0": 744,
+   "cot": 12,
+   "dau": 85,
+   "diemAnhMoiMet": 31,
+   "tamCachDay": 56,
+   "tamCachTrai": 84.0,
+   "dai": 4.95,
+   "rong": 1.94,
+   "cao": 1.6,
+   "den": {
+    "truoc": [
+     [
+      2.15,
+      0.66,
+      0.76
+     ],
+     [
+      2.15,
+      -0.66,
+      0.76
+     ]
+    ],
+    "sau": [
+     [
+      -2.38,
+      0.74,
+      0.72
+     ],
+     [
+      -2.38,
+      -0.74,
+      0.72
+     ]
+    ]
+   }
+  }
+ ],
+ "ghiChu": "o thu j = dau+k: x=(j%cot)*o[0], y=y0+floor(j/cot)*o[1]. k=0..16 la huong -90+11.25*k do (0 = chay sang phai man hinh, 90 = chay ra xa). Huong ngoai -90..90: lay k cua huong 180-h roi lat ngang. den: [doc xe (truoc +), ngang xe (trai +), cao] met."
+}

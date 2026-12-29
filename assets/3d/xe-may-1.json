@@ -1,0 +1,343 @@
+{
+ "tep": "xe-may-1.webp",
+ "coTam": [
+  1496,
+  1040
+ ],
+ "huong": 32,
+ "luu": 17,
+ "gocNhinXuong": 40,
+ "xe": [
+  {
+   "ma": "so-do",
+   "ten": "Xe số đỏ, nam áo sơ mi xanh",
+   "o": [
+    88,
+    104
+   ],
+   "y0": 0,
+   "cot": 17,
+   "dau": 0,
+   "diemAnhMoiMet": 42,
+   "tamCachDay": 30,
+   "tamCachTrai": 44.0,
+   "dai": 1.92,
+   "rong": 0.75,
+   "cao": 1.29,
+   "den": {
+    "truoc": [
+     [
+      0.37,
+      0,
+      0.98
+     ]
+    ],
+    "sau": [
+     [
+      -0.86,
+      0,
+      0.72
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "so-den-cho",
+   "ten": "Xe số đen, nam chở nữ",
+   "o": [
+    88,
+    104
+   ],
+   "y0": 0,
+   "cot": 17,
+   "dau": 17,
+   "diemAnhMoiMet": 42,
+   "tamCachDay": 30,
+   "tamCachTrai": 44.0,
+   "dai": 1.85,
+   "rong": 0.75,
+   "cao": 1.16,
+   "den": {
+    "truoc": [
+     [
+      0.38,
+      0,
+      0.93
+     ]
+    ],
+    "sau": [
+     [
+      -0.86,
+      0,
+      0.68
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "con-xanh",
+   "ten": "Xe côn tay xanh, nam áo khoác",
+   "o": [
+    88,
+    104
+   ],
+   "y0": 0,
+   "cot": 17,
+   "dau": 34,
+   "diemAnhMoiMet": 42,
+   "tamCachDay": 30,
+   "tamCachTrai": 44.0,
+   "dai": 1.96,
+   "rong": 0.68,
+   "cao": 1.12,
+   "den": {
+    "truoc": [
+     [
+      0.56,
+      0,
+      0.8
+     ]
+    ],
+    "sau": [
+     [
+      -0.8,
+      0,
+      0.82
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "ga-kem",
+   "ten": "Tay ga kem, nữ áo khoác hồng",
+   "o": [
+    88,
+    104
+   ],
+   "y0": 0,
+   "cot": 17,
+   "dau": 51,
+   "diemAnhMoiMet": 42,
+   "tamCachDay": 30,
+   "tamCachTrai": 44.0,
+   "dai": 1.87,
+   "rong": 0.59,
+   "cao": 1.23,
+   "den": {
+    "truoc": [
+     [
+      0.43,
+      0,
+      1.02
+     ]
+    ],
+    "sau": [
+     [
+      -0.8,
+      0,
+      0.62
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "ga-xanh",
+   "ten": "Tay ga xanh đậm, nữ áo khoác đen",
+   "o": [
+    88,
+    104
+   ],
+   "y0": 0,
+   "cot": 17,
+   "dau": 68,
+   "diemAnhMoiMet": 42,
+   "tamCachDay": 30,
+   "tamCachTrai": 44.0,
+   "dai": 1.9,
+   "rong": 0.82,
+   "cao": 1.29,
+   "den": {
+    "truoc": [
+     [
+      0.46,
+      0,
+      1.0
+     ]
+    ],
+    "sau": [
+     [
+      -0.8,
+      0,
+      0.7
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "ga-do-cho",
+   "ten": "Tay ga đỏ, nam chở nữ",
+   "o": [
+    88,
+    104
+   ],
+   "y0": 0,
+   "cot": 17,
+   "dau": 85,
+   "diemAnhMoiMet": 42,
+   "tamCachDay": 30,
+   "tamCachTrai": 44.0,
+   "dai": 1.9,
+   "rong": 0.82,
+   "cao": 1.29,
+   "den": {
+    "truoc": [
+     [
+      0.46,
+      0,
+      1.0
+     ]
+    ],
+    "sau": [
+     [
+      -0.8,
+      0,
+      0.7
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "giao-hang",
+   "ten": "Xe số xanh giao hàng",
+   "o": [
+    88,
+    104
+   ],
+   "y0": 0,
+   "cot": 17,
+   "dau": 102,
+   "diemAnhMoiMet": 42,
+   "tamCachDay": 30,
+   "tamCachTrai": 44.0,
+   "dai": 1.92,
+   "rong": 0.75,
+   "cao": 1.29,
+   "den": {
+    "truoc": [
+     [
+      0.37,
+      0,
+      0.98
+     ]
+    ],
+    "sau": [
+     [
+      -0.86,
+      0,
+      0.72
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "ga-ngoc",
+   "ten": "Tay ga xanh ngọc, nam sơ mi trắng",
+   "o": [
+    88,
+    104
+   ],
+   "y0": 0,
+   "cot": 17,
+   "dau": 119,
+   "diemAnhMoiMet": 42,
+   "tamCachDay": 30,
+   "tamCachTrai": 44.0,
+   "dai": 1.87,
+   "rong": 0.59,
+   "cao": 1.23,
+   "den": {
+    "truoc": [
+     [
+      0.43,
+      0,
+      1.02
+     ]
+    ],
+    "sau": [
+     [
+      -0.8,
+      0,
+      0.62
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "ga-bac",
+   "ten": "Tay ga bạc, nữ áo len",
+   "o": [
+    88,
+    104
+   ],
+   "y0": 0,
+   "cot": 17,
+   "dau": 136,
+   "diemAnhMoiMet": 42,
+   "tamCachDay": 30,
+   "tamCachTrai": 44.0,
+   "dai": 1.9,
+   "rong": 0.82,
+   "cao": 1.29,
+   "den": {
+    "truoc": [
+     [
+      0.46,
+      0,
+      1.0
+     ]
+    ],
+    "sau": [
+     [
+      -0.8,
+      0,
+      0.7
+     ]
+    ]
+   }
+  },
+  {
+   "ma": "con-do",
+   "ten": "Xe côn tay đỏ, nam áo thun",
+   "o": [
+    88,
+    104
+   ],
+   "y0": 0,
+   "cot": 17,
+   "dau": 153,
+   "diemAnhMoiMet": 42,
+   "tamCachDay": 30,
+   "tamCachTrai": 44.0,
+   "dai": 1.96,
+   "rong": 0.68,
+   "cao": 1.12,
+   "den": {
+    "truoc": [
+     [
+      0.56,
+      0,
+      0.8
+     ]
+    ],
+    "sau": [
+     [
+      -0.8,
+      0,
+      0.82
+     ]
+    ]
+   }
+  }
+ ],
+ "ghiChu": "o thu j = dau+k: x=(j%cot)*o[0], y=y0+floor(j/cot)*o[1]. k=0..16 la huong -90+11.25*k do (0 = chay sang phai man hinh, 90 = chay ra xa). Huong ngoai -90..90: lay k cua huong 180-h roi lat ngang. den: [doc xe (truoc +), ngang xe (trai +), cao] met."
+}
