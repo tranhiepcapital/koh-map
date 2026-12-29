@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Koh Map · Bản đồ giá đất, quy hoạch &amp; Metro TP.HCM</title>
+  <meta name="description" content="Koh Map — Bản đồ tương tác mã nguồn mở tra cứu giá đất tham khảo, phân khu quy hoạch, đo khoảng cách ga Metro và mô hình 3D tại TP.HCM." />
+  <meta name="theme-color" content="#111315" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <a href="#top" class="brand" id="btnResetView" title="Về trung tâm TP.HCM">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <rect width="32" height="32" rx="8" fill="#111315" />
+            <path d="M9 8v16M9 16l8-8M13 13l10 11" stroke="#14b8a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="22.5" cy="9.5" r="2.5" fill="#f97316" />
+          </svg>
+        </span>
+        <span class="brand-name">KOH MAP</span>
+        <span class="brand-badge">MÃ NGUỒN MỞ</span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-wrap" id="searchWrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+        </span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Tìm tên đường, quận, ga Metro, dự án 3D…"
+          autocomplete="off"
+          aria-label="Tìm kiếm địa điểm trên bản đồ"
+        />
+        <button type="button" id="btnClearSearch" class="search-clear hidden" aria-label="Xóa từ khóa">×</button>
+        <div id="searchResults" class="search-results hidden" role="listbox"></div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="topbar-pill-btn" id="btnOpenEstimator">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="3" width="16" height="18" rx="2" />
+          <path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2" stroke-linecap="round" />
+        </svg>
+        <span>Ước tính nhanh</span>
+      </button>
+      <button type="button" class="icon-btn" id="btnOpenMenu" aria-label="Mở bảng điều hướng">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Khung bản đồ chính -->
+  <main class="map-stage">
+    <div id="map" class="map-canvas" aria-label="Bản đồ tương tác Koh Map"></div>
+
+    <!-- Thanh chế độ nổi góc trên bên trái -->
+    <section class="mode-bar" aria-label="Lớp trên bản đồ">
+      <div class="price-legend" id="priceLegend" title="Thang màu giá tham khảo (triệu đồng/m² đất)">
+        <div class="price-legend-title">Triệu đồng / m² đất</div>
+        <div class="price-legend-bar"></div>
+        <div class="price-legend-scale">
+          <span>200</span>
+          <span>350</span>
+          <span>500</span>
+          <span>700</span>
+          <span>900+</span>
+        </div>
+      </div>
+      <div class="mode-buttons" role="tablist" aria-label="Chế độ bản đồ">
+        <button type="button" class="mode-btn active" data-mode="price" role="tab" aria-selected="true">Giá đất</button>
+        <button type="button" class="mode-btn" data-mode="zoning" role="tab" aria-selected="false">Quy hoạch</button>
+        <button type="button" class="mode-btn" data-mode="metro" role="tab" aria-selected="false">Đo tới ga Metro</button>
+        <button type="button" class="mode-btn" data-mode="3d" role="tab" aria-selected="false">Dự án 3D</button>
+      </div>
+    </section>
+
+    <!-- Nhắc thao tác khi vào chế độ Đo tới ga Metro -->
+    <div id="metroHint" class="floating-hint hidden" role="status">
+      <span class="hint-dot"></span>
+      <span>Bấm vào bất kỳ vị trí nào trên bản đồ để đo khoảng cách chim bay tới các ga Metro gần nhất (vòng 300 m · 500 m · 1 km).</span>
+      <button type="button" id="btnClearMetroMeasure" class="hint-clear hidden">Xóa điểm đo</button>
+    </div>
+
+    <!-- Ngăn kéo ngữ cảnh bên trái (Quy hoạch & Dự án 3D) -->
+    <aside id="contextDrawer" class="context-drawer hidden" aria-label="Tùy chọn lớp chuyên sâu">
+      <div class="drawer-scroll">
+        <div class="drawer-section" id="section3dHouse">
+          <label class="switch-row">
+            <span><strong>Nhà phố 3D</strong> <small class="muted">(4 mẫu)</small></span>
+            <input type="checkbox" id="toggle3dHouses" />
+            <span class="switch-ui"></span>
+          </label>
+          <div id="list3dHouses" class="compact-list hidden"></div>
+        </div>
+
+        <div class="drawer-section" id="sectionZoningControls">
+          <label class="switch-row">
+            <span>Tầng cao · Hệ số · Mật độ</span>
+            <input type="checkbox" id="toggleZoningLabels" checked />
+            <span class="switch-ui"></span>
+          </label>
+          <div class="legend-block">
+            <div class="legend-block-title">Quy hoạch sử dụng đất</div>
+            <div id="zoningLegendList" class="zoning-legend-list"></div>
+          </div>
+        </div>
+
+        <div class="drawer-section hidden" id="section3dProjects">
+          <div class="drawer-subtitle">Danh mục Dự án 3D theo khu vực</div>
+          <div id="list3dProjects" class="compact-list"></div>
+        </div>
+      </div>
+      <button type="button" class="drawer-collapse-btn" id="btnCollapseContext">Thu gọn</button>
+    </aside>
+
+    <!-- Thanh thẻ thông tin góc trên bên phải -->
+    <section class="info-dock" aria-label="Khung thông tin">
+      <div class="info-tabs" role="tablist">
+        <div class="info-tab-item active" data-tab="area">
+          <button type="button" class="info-tab-btn" role="tab" aria-selected="true">Khu vực</button>
+          <label class="mini-switch" title="Ẩn/Hiện ranh giới quận và tuyến Metro">
+            <input type="checkbox" id="toggleOverlayMaster" checked />
+            <span class="mini-switch-ui"></span>
+          </label>
+        </div>
+        <div class="info-tab-item" data-tab="high">
+          <button type="button" class="info-tab-btn" role="tab" aria-selected="false">Giá cao</button>
+        </div>
+        <div class="info-tab-item" data-tab="low">
+          <button type="button" class="info-tab-btn" role="tab" aria-selected="false">Thấp hơn</button>
+          <label class="mini-switch" title="Hiện vòng xanh tuyến có hệ số chênh lệch thấp">
+            <input type="checkbox" id="toggleLowRatio" />
+            <span class="mini-switch-ui"></span>
+          </label>
+        </div>
+        <div class="info-tab-item" data-tab="history">
+          <button type="button" class="info-tab-btn" role="tab" aria-selected="false">Đã xem</button>
+        </div>
+        <div class="info-tab-item" data-tab="landmarks">
+          <button type="button" class="info-tab-btn" role="tab" aria-selected="false">Điểm đến</button>
+          <label class="mini-switch" title="Hiện ghim điểm đến trên bản đồ">
+            <input type="checkbox" id="toggleLandmarks" />
+            <span class="mini-switch-ui"></span>
+          </label>
+        </div>
+        <button type="button" class="info-chevron" id="btnToggleInfoDrawer" aria-label="Thu gọn hoặc mở khung thông tin">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Nội dung ngăn kéo bên phải -->
+      <div id="infoDrawer" class="info-drawer">
+        <!-- Thẻ Khu vực -->
+        <div class="tab-pane active" id="pane-area">
+          <div class="segmented" role="tablist">
+            <button type="button" class="seg-btn active" data-area-sub="districts">Quận cũ</button>
+            <button type="button" class="seg-btn" data-area-sub="wards">Phường</button>
+            <button type="button" class="seg-btn" data-area-sub="metro">Metro</button>
+          </div>
+
+          <div class="sub-pane active" id="sub-districts">
+            <div class="filter-bar">
+              <input type="text" id="filterDistrict" class="mini-input" placeholder="Tìm quận…" />
+              <button type="button" class="chip-btn" id="btnSelectCoreDistricts">Vùng trung tâm</button>
+              <button type="button" class="chip-btn" id="btnSelectAllDistricts">Tất cả</button>
+            </div>
+            <div id="districtList" class="check-list"></div>
+          </div>
+
+          <div class="sub-pane" id="sub-wards">
+            <div class="filter-bar">
+              <input type="text" id="filterWard" class="mini-input" placeholder="Tìm tên phường…" />
+            </div>
+            <div id="wardList" class="ward-groups"></div>
+          </div>
+
+          <div class="sub-pane" id="sub-metro">
+            <div class="filter-bar">
+              <input type="text" id="filterMetro" class="mini-input" placeholder="Tìm tuyến Metro…" />
+              <button type="button" class="chip-btn" id="btnSelectAllMetro">Chọn tất cả</button>
+            </div>
+            <label class="tod-toggle-row">
+              <input type="checkbox" id="toggleTodZones" checked />
+              <span class="tod-swatch"></span>
+              <span><strong>Vùng quy hoạch TOD</strong> (6 khu vực trọng điểm)</span>
+            </label>
+            <div id="metroLineList" class="check-list"></div>
+          </div>
+        </div>
+
+        <!-- Thẻ Giá cao -->
+        <div class="tab-pane" id="pane-high">
+          <div class="pane-head">
+            <span>Top 5 tuyến giá cao trong khung nhìn</span>
+            <small class="muted" id="highCountNote">Tự cập nhật khi kéo bản đồ</small>
+          </div>
+          <div id="highPriceList" class="bar-rank-list"></div>
+        </div>
+
+        <!-- Thẻ Thấp hơn -->
+        <div class="tab-pane" id="pane-low">
+          <div class="pane-head">
+            <span>Tuyến có hệ số chênh lệch thấp nhất</span>
+            <small class="muted">So giữa giá tham khảo &amp; bảng giá nhà nước</small>
+          </div>
+          <div id="lowRatioList" class="bar-rank-list"></div>
+        </div>
+
+        <!-- Thẻ Đã xem -->
+        <div class="tab-pane" id="pane-history">
+          <div class="pane-head">
+            <span>Lịch sử tuyến đường vừa xem</span>
+            <button type="button" class="text-btn" id="btnClearHistory">Xóa</button>
+          </div>
+          <div id="historyList" class="compact-list"></div>
+        </div>
+
+        <!-- Thẻ Điểm đến -->
+        <div class="tab-pane" id="pane-landmarks">
+          <div class="pane-head">
+            <span>14 điểm đến di sản &amp; biểu tượng TP.HCM</span>
+            <small class="muted">Bấm để bay tới</small>
+          </div>
+          <div id="landmarkList" class="compact-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ghi chú nguồn & cảnh báo độ chính xác góc dưới bên trái -->
+    <footer class="map-attribution">
+      <span>Koh Map · Bản đồ nền mở · Chỉ để tham khảo, không thay thế thẩm định giá và hồ sơ pháp lý</span>
+      <button type="button" class="attr-info-btn" id="btnOpenAbout" title="Nguồn bản đồ và phương pháp tính">i</button>
+    </footer>
+
+    <!-- Cụm điều khiển bản đồ góc dưới bên phải -->
+    <div class="map-controls-dock">
+      <div class="orbit-dock hidden" id="orbitDock" aria-label="Điều khiển xoay góc nhìn 3D">
+        <button type="button" class="ctrl-btn" id="btnRotateLeft" title="Xoay trái">↺</button>
+        <button type="button" class="ctrl-btn" id="btnOrbit360" title="Tự động xoay 360°">360°</button>
+        <button type="button" class="ctrl-btn" id="btnRotateRight" title="Xoay phải">↻</button>
+      </div>
+      <div class="ctrl-group">
+        <button type="button" class="ctrl-btn" id="btnCompass" title="Quay bản đồ về hướng Bắc">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path d="M12 3l3.2 9H8.8L12 3z" fill="#ef4444" />
+            <path d="M12 21l3.2-9H8.8L12 21z" fill="currentColor" opacity="0.45" />
+          </svg>
+        </button>
+        <button type="button" class="ctrl-btn" id="btnShareView" title="Chia sẻ liên kết góc đang xem">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button type="button" class="ctrl-btn" id="btnToggleTheme" title="Chuyển đổi nền sáng / tối">
+          <svg id="iconSun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+          </svg>
+          <svg id="iconMoon" class="hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="ctrl-group zoom-group">
+        <button type="button" class="ctrl-btn" id="btnZoomIn" title="Phóng to">+</button>
+        <button type="button" class="ctrl-btn" id="btnZoomOut" title="Thu nhỏ">−</button>
+      </div>
+      <div class="ctrl-group">
+        <button type="button" class="ctrl-btn" id="btnLocate" title="Định vị vị trí hiện tại">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Hộp thoại Nguồn bản đồ & Phương pháp tính -->
+  <div id="aboutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="aboutTitle">Nguồn dữ liệu &amp; Nguyên tắc hiển thị Koh Map</h2>
+        <button type="button" class="modal-close" data-close-modal="aboutModal">×</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Koh Map</strong> là công cụ bản đồ tương tác mã nguồn mở phục vụ nghiên cứu thị trường nhà phố, quy hoạch đô thị và hạ tầng đường sắt đô thị tại TP.HCM.</p>
+        <ul>
+          <li><strong>Bảng giá đất nhà nước:</strong> Tham chiếu theo Quyết định 79/2024/QĐ-UBND của UBND TP.HCM (áp dụng giai đoạn 2025–2026).</li>
+          <li><strong>Giá thị trường tham khảo:</strong> Mức ước lượng tổng hợp trên trục đường chính nhằm minh họa tương quan giữa các khu vực; có thể chênh lệch lớn theo vị trí hẻm, chiều ngang mặt tiền, hình dáng thửa đất và pháp lý thực tế.</li>
+          <li><strong>Mạng lưới Metro &amp; vùng TOD:</strong> Tham chiếu định hướng Quy hoạch TP.HCM thời kỳ 2021–2030, tầm nhìn 2050 (QĐ 1711/QĐ-TTg). Ngoại trừ Tuyến 1 đã vận hành, các tuyến còn lại mang tính định hướng và có thể điều chỉnh theo đồ án phê duyệt.</li>
+          <li><strong>Khoảng cách đo ga Metro:</strong> Tính theo đường chim bay (công thức Haversine trên mặt cầu Trái Đất), khác với quãng đường di chuyển thực tế trên đường bộ.</li>
+        </ul>
+        <div class="disclaimer-box">
+          <strong>Cảnh báo độ chính xác:</strong> Mọi thông số trên Koh Map chỉ dùng cho mục đích tham khảo trực quan, không thay thế chứng thư thẩm định giá, trích lục bản đồ địa chính hoặc văn bản pháp lý của cơ quan nhà nước.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại Ước tính giá nhà nhanh -->
+  <div id="estimatorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="estTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="estTitle">Ước tính giá trị nhà phố nhanh</h2>
+        <button type="button" class="modal-close" data-close-modal="estimatorModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <label class="field">
+            <span>Tuyến đường tham chiếu</span>
+            <select id="estStreet"></select>
+          </label>
+          <label class="field">
+            <span>Diện tích đất công nhận (m²)</span>
+            <input type="number" id="estArea" value="80" min="10" max="5000" step="1" />
+          </label>
+          <label class="field">
+            <span>Vị trí bất động sản</span>
+            <select id="estPosition">
+              <option value="1">Mặt tiền đường chính (100%)</option>
+              <option value="0.72">Hẻm xe hơi rộng ≥ 6 m (~72%)</option>
+              <option value="0.55">Hẻm xe hơi 4–5 m (~55%)</option>
+              <option value="0.42">Hẻm xe máy (~42%)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Số tầng xây dựng (ước tính phần xây)</span>
+            <input type="number" id="estFloors" value="3" min="0" max="15" step="1" />
+          </label>
+        </div>
+        <div class="est-result" id="estResult"></div>
+        <p class="muted small-note">Công thức tham khảo: Giá trị đất ước tính + Giá trị xây dựng bình quân (~8 triệu/m² sàn). Không thay thế thẩm định giá chuyên nghiệp.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ngăn kéo Menu nhanh -->
+  <div id="menuBackdrop" class="drawer-backdrop hidden">
+    <nav class="side-menu" aria-label="Menu điều hướng Koh Map">
+      <div class="modal-head">
+        <h2>Koh Map</h2>
+        <button type="button" class="modal-close" id="btnCloseMenu">×</button>
+      </div>
+      <div class="side-menu-group">
+        <div class="side-menu-label">Chế độ bản đồ</div>
+        <button type="button" class="side-menu-item" data-jump-mode="price">Bản đồ Giá đất theo tuyến đường</button>
+        <button type="button" class="side-menu-item" data-jump-mode="zoning">Quy hoạch sử dụng đất &amp; Hệ số</button>
+        <button type="button" class="side-menu-item" data-jump-mode="metro">Đo khoảng cách tới ga Metro</button>
+        <button type="button" class="side-menu-item" data-jump-mode="3d">Khám phá Dự án 3D &amp; Nhà phố 3D</button>
+      </div>
+      <div class="side-menu-group">
+        <div class="side-menu-label">Công cụ hỗ trợ</div>
+        <button type="button" class="side-menu-item" id="menuEstimatorBtn">Ước tính giá nhà phố nhanh</button>
+        <button type="button" class="side-menu-item" id="menuAboutBtn">Nguồn dữ liệu &amp; Phương pháp tính</button>
+        <button type="button" class="side-menu-item" id="menuShareBtn">Sao chép liên kết góc nhìn hiện tại</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Thông báo nổi ngắn -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.js"></script>
+  <script src="js/data-streets.js"></script>
+  <script src="js/data-metro.js"></script>
+  <script src="js/data-zones.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
