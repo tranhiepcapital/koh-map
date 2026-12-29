@@ -123,15 +123,6 @@ a.tqi:hover{background:#F6F6F4}
 @media(prefers-reduced-motion:no-preference){.tqp{animation:tqin .2s cubic-bezier(.2,.8,.2,1)}@keyframes tqin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
 @media(min-width:701px){.hbp{width:380px}}
 
-/* Koh Map — Tùy chỉnh giao diện tự chủ */
-body { font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-a[href^="/tin-cua-toi"], a[href^="/dang-tin"], a[href^="/dong-gop"], .bdg-dn, .mbar { display: none !important; }
-header.top { background: #ffffff; border-bottom: 1px solid #e5e7eb; }
-.koh-brand-link { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #111827; font-weight: 700; font-size: 15px; letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0; }
-.koh-badge { font-size: 10px; font-weight: 700; color: #0f766e; background: #ccfbf1; border: 1px solid #99f6e4; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
-.koh-sub { font-size: 12px; color: #64748b; white-space: nowrap; flex-shrink: 0; }
-@media (max-width: 767px) {
-  .koh-badge, .koh-sub { display: none !important; }
-  header.top .in { padding: 0 10px !important; gap: 8px !important; }
-  header.top .hsf { min-width: 0; }
-}
+/* Koh Map — Tùy chỉnh giao diện tự chủ khớp 1:1 */
+.bdg-dn, .mbar, header.top .login, header.top a.btn, header.top .hav, header.top .hic, header.top nav.main, header.top .ltc { display: none !important; }
+header.top .logo svg.lg { width: 26px; height: 26px; flex-shrink: 0; }
