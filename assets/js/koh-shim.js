@@ -43,7 +43,12 @@
     if (url.indexOf("/api/sale-3d/") !== -1) return jsonResp({ ok: false });
     if (url.indexOf("/api/theo-doi-kv") !== -1) return jsonResp({ ok: true });
     if (url.indexOf("/api/toi") !== -1) return jsonResp({ in: false });
-    if (url.indexOf("/qht/bdg9/") !== -1 || url.indexOf("/qht/bandoso/") !== -1) return emptyPngResponse();
+    // Khi chạy trên máy chủ tĩnh cục bộ (localhost không có Pages Functions), tự chuyển bandoso sang cổng công khai TP.HCM
+    if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+      const mBd = /\/qht\/bandoso\/(\d+)\/(\d+)\/(\d+)/.exec(url);
+      if (mBd) return origFetch(`https://bando.tphcm.gov.vn/service/gisp/tile/HCMGIS/${mBd[1]}/${mBd[2]}/${mBd[3]}`);
+      if (url.indexOf("/qht/bdg9/") !== -1 || url.indexOf("/qht/ranhthua/") !== -1) return emptyPngResponse();
+    }
 
     return origFetch(input, init);
   };
